@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Илья Изотов — ремонт стиральных машин</title>
+<meta name="description" content="Частный мастер по ремонту стиральных и посудомоечных машин. 22 года опыта. Мытищи, Лобня, Химки.">
+<link rel="canonical" href="https://{{DOMAIN}}/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Unbounded:wght@600;700&display=swap" rel="stylesheet">
+<style>
+/* Дизайн-токены: все значения цветов и размеров собраны здесь. */
+:root {
+ --color-bg-primary:#FAF8F5; --color-bg-white:#FFFFFF; --color-bg-warm:#F0EBE3; --color-bg-cream:#F5F0E8;
+ --color-text:#1A1A1A; --color-text-muted:#6B6B6B; --color-text-caption:#8A8A8A;
+ --color-accent:#E85D2C; --color-accent-hover:#C94A1E; --color-warm:#C77B4A; --color-success:#2D6A4F;
+ --color-border:#E5E1DB; --color-border-soft:#EDE8E0; --color-transparent:transparent;
+ --font-heading:"Unbounded",sans-serif; --font-text:"Inter",sans-serif;
+ --font-h1:56px; --font-h1-mobile:32px; --font-h1-tablet:48px;
+ --font-h2:40px; --font-h2-mobile:28px; --font-h3:24px; --font-h3-mobile:20px;
+ --font-body:18px; --font-body-mobile:16px; --font-small:14px; --font-caption:12px; --font-offer:20px; --font-step:48px;
+ --lh-heading:1.1; --lh-body:1.6; --lh-card:1.35;
+ --weight-normal:400; --weight-medium:500; --weight-semibold:600; --weight-bold:700;
+ --container-max:1200px; --container-padding:48px; --container-padding-mobile:24px;
+ --section-padding:120px; --section-padding-mobile:64px;
+ --space-0:0px; --space-1:4px; --space-2:8px; --space-3:12px; --space-4:16px; --space-5:24px;
+ --space-6:32px; --space-7:48px; --space-8:64px; --space-9:96px; --space-10:120px; --space-hero:80px;
+ --radius-sm:8px; --radius-md:12px; --radius-lg:16px;
+ --shadow-card:0 4px 24px rgba(0,0,0,0.06); --shadow-soft:0 2px 12px rgba(0,0,0,0.04);
+ --header-height:60px; --border-thin:1px; --border-button:2px; --border-accent:4px;
+ --size-full:100%; --size-icon:32px; --size-check:24px; --size-toggle:20px; --size-touch:44px;
+ --measure-copy:720px; --measure-faq:880px; --form-max:650px; --form-height:750px; --form-shell-radius:24px;
+ --ratio-portrait:4 / 5; --ratio-work:3 / 2; --z-header:20; --duration:0.2s;
+ --columns-one:minmax(0,1fr); --columns-two:repeat(2,minmax(0,1fr)); --columns-three:repeat(3,minmax(0,1fr));
+}
+/* Базовые элементы. */
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:calc(var(--header-height) + var(--space-5))}
+body{margin:var(--space-0);background:var(--color-bg-primary);color:var(--color-text);font-family:var(--font-text);font-size:var(--font-body-mobile);line-height:var(--lh-body)}
+a{color:inherit;text-underline-offset:var(--space-1);overflow-wrap:anywhere}a:hover{color:var(--color-accent-hover)}
+button{font:inherit}:focus-visible{outline:var(--border-button) solid var(--color-accent-hover);outline-offset:var(--space-1)}
+h1,h2,h3,p,figure,blockquote{margin:var(--space-0)}
+h1,h2,h3{font-family:var(--font-heading);overflow-wrap:anywhere}
+h1{font-size:var(--font-h1-mobile);line-height:var(--lh-heading);font-weight:var(--weight-bold);word-break:keep-all;hyphens:none;text-wrap:balance;overflow-wrap:normal;max-width:var(--size-full)}
+h2{font-size:var(--font-h2-mobile);line-height:var(--lh-card);font-weight:var(--weight-semibold)}
+h3{font-size:var(--font-h3-mobile);line-height:var(--lh-card);font-weight:var(--weight-semibold)}
+.container{width:var(--size-full);max-width:var(--container-max);margin-inline:auto;padding-inline:var(--container-padding-mobile)}
+main{padding-top:var(--header-height)}.section{padding-block:var(--section-padding-mobile)}
+.white{background:var(--color-bg-white)}.warm{background:var(--color-bg-warm)}.muted{color:var(--color-text-muted)}
+.section-heading{margin-bottom:var(--space-7)}.section-heading p{margin-top:var(--space-5)}
+.grid{display:grid;grid-template-columns:var(--columns-one);gap:var(--space-5)}
+.card{background:var(--color-bg-white);border:var(--border-thin) solid var(--color-border);border-radius:var(--radius-md);padding:var(--space-6);box-shadow:var(--shadow-card)}
+.card h3{margin-bottom:var(--space-4)}
+.icon{width:var(--size-icon);height:var(--size-icon);color:var(--color-warm);flex-shrink:var(--space-0)}
+.card>.icon{display:block;margin-bottom:var(--space-5)}
+/* Фиксированная шапка. На узком экране телефон представлен SVG. */
+.site-header{position:fixed;inset:var(--space-0) var(--space-0) auto;height:var(--header-height);z-index:var(--z-header);background:var(--color-bg-primary);border-bottom:var(--border-thin) solid var(--color-border-soft)}
+.header-inner{display:flex;align-items:center;justify-content:space-between;gap:var(--space-3);height:var(--size-full);font-size:var(--font-small);font-weight:var(--weight-medium)}
+.brand{line-height:var(--lh-card)}.header-contacts{display:flex;align-items:center;gap:var(--space-3);flex-shrink:var(--space-0)}
+.header-contacts a{text-decoration:none}.phone-label{display:none}
+.header-phone{display:flex;align-items:center;justify-content:center;min-height:var(--size-touch)}
+.header-phone .icon{width:var(--size-toggle);height:var(--size-toggle);color:var(--color-text)}
+/* Порядок первого экрана на телефоне: текст, оффер, фото, кнопки. */
+.hero-grid{display:grid;grid-template-columns:var(--columns-one);gap:var(--space-5)}
+.eyebrow{font-size:var(--font-small);font-weight:var(--weight-medium);margin-bottom:var(--space-5);color:var(--color-text-muted)}
+.subtitle{margin-top:var(--space-5);color:var(--color-text-muted)}
+.hero-offer{background:var(--color-bg-white);border-left:var(--border-accent) solid var(--color-accent);padding:var(--space-5) var(--space-6);border-radius:var(--radius-sm);box-shadow:var(--shadow-soft);font-size:var(--font-offer);font-weight:var(--weight-semibold);margin-top:var(--space-2)}
+.photo{display:grid;position:relative;overflow:hidden;background:var(--color-bg-white);border-radius:var(--radius-lg);box-shadow:var(--shadow-card)}
+.photo img{width:var(--size-full);height:var(--size-full);object-fit:cover;display:block}
+.hero-photo{aspect-ratio:var(--ratio-portrait)}.work-photo{aspect-ratio:var(--ratio-work)}
+.photo-fallback{display:none;align-items:center;justify-content:center;text-align:center;padding:var(--space-6);color:var(--color-text-muted);background:var(--color-bg-cream);height:var(--size-full)}
+.photo-fallback strong{display:block;color:var(--color-text);font-size:var(--font-h3-mobile);margin-bottom:var(--space-2)}
+.photo.is-missing img{display:none}.photo.is-missing .photo-fallback{display:flex}
+.hero-actions{margin-top:var(--space-5)}.buttons{display:flex;flex-direction:column;gap:var(--space-4)}
+.btn{display:inline-flex;align-items:center;justify-content:center;padding:var(--space-4) var(--space-6);border:var(--border-button) solid var(--color-transparent);border-radius:var(--radius-sm);text-decoration:none;text-align:center;font-weight:var(--weight-semibold);transition:background-color var(--duration),color var(--duration),border-color var(--duration)}
+.btn-primary{background:var(--color-accent);color:var(--color-bg-white)}.btn-primary:hover{background:var(--color-accent-hover);color:var(--color-bg-white)}
+.btn-secondary{background:var(--color-transparent);border-color:var(--color-text);color:var(--color-text)}.btn-secondary:hover{background:var(--color-text);color:var(--color-bg-white)}
+.hero-actions .buttons .btn{width:var(--size-full)}
+.hero-max{margin-top:var(--space-4);text-align:center}
+.hero-max-link{color:var(--color-accent);font-weight:var(--weight-medium);text-decoration:none}
+.hero-max-link:hover{color:var(--color-accent-hover);text-decoration:underline}
+.friend-note{font-size:var(--font-body-mobile);font-weight:var(--weight-medium);color:var(--color-warm);margin-top:var(--space-5)}
+/* Текстовые блоки, услуги и шаги. */
+.copy{max-width:var(--measure-copy);margin-inline:auto}.copy p+p,.about-copy p+p{margin-top:var(--space-5)}
+.empathy .section-heading{max-width:var(--measure-copy);margin-inline:auto}
+.callout{margin-top:var(--space-6)}.callout strong{display:block;font-family:var(--font-heading);font-size:var(--font-h3);font-weight:var(--weight-semibold);color:var(--color-accent);margin-bottom:var(--space-4)}
+.wait-card{background:var(--color-bg-warm);border-radius:var(--radius-md);padding:var(--space-6);margin-top:var(--space-6)}
+.wait-card h3{font-family:var(--font-text);font-size:var(--font-body)}.wait-card ol{margin:var(--space-4) var(--space-0) var(--space-0);padding-left:var(--space-5)}.wait-card li+li{margin-top:var(--space-3)}
+.aside-note{margin-top:var(--space-6);font-size:var(--font-body-mobile);color:var(--color-text-muted);font-style:italic}
+.step{padding-top:var(--space-5);border-top:var(--border-thin) solid var(--color-border-soft)}
+.step-number{display:block;font-family:var(--font-heading);font-size:var(--font-step);line-height:var(--lh-heading);font-weight:var(--weight-bold);color:var(--color-accent);margin-bottom:var(--space-5)}.step h3{margin-bottom:var(--space-4)}
+.about-grid{display:grid;gap:var(--space-7);align-items:start}.about-copy h2{margin-bottom:var(--space-6)}
+.trust-list{list-style:none;margin:var(--space-0);padding:var(--space-0)}.trust-list li{display:flex;align-items:start;gap:var(--space-4);padding-block:var(--space-4)}
+.check{width:var(--size-check);height:var(--size-check);color:var(--color-success);flex-shrink:var(--space-0);margin-top:var(--space-1)}
+.city{text-align:center;font-size:var(--font-offer);font-weight:var(--weight-semibold);box-shadow:none}
+.footnote{margin-top:var(--space-5);color:var(--color-text-muted)}
+.schedule-card{background:var(--color-bg-cream);border-radius:var(--radius-md);padding:var(--space-6);max-width:var(--measure-copy)}.schedule-card ul{margin:var(--space-0);padding-left:var(--space-5)}.schedule-card li+li{margin-top:var(--space-4)}
+.review{display:flex;flex-direction:column;justify-content:space-between}.review figcaption{margin-top:var(--space-4);font-size:var(--font-small);color:var(--color-text-muted)}
+/* Без JavaScript ответы остаются видимыми. */
+.faq-list{max-width:var(--measure-faq)}.faq-item{border-bottom:var(--border-thin) solid var(--color-border-soft)}
+.faq-button{display:flex;align-items:center;justify-content:space-between;gap:var(--space-5);width:var(--size-full);padding:var(--space-5) var(--space-0);border:none;background:var(--color-transparent);color:var(--color-text);text-align:left;cursor:pointer;font-size:var(--font-body);font-weight:var(--weight-semibold)}
+.faq-sign{width:var(--size-toggle);height:var(--size-toggle);flex-shrink:var(--space-0)}.faq-button[aria-expanded="true"] .faq-vertical{display:none}
+.faq-panel{padding-bottom:var(--space-5);color:var(--color-text-muted)}[hidden]{display:none!important}
+/* Встроенная форма и контакты. */
+.contact-grid{display:grid;gap:var(--space-7);align-items:start}.form-container{width:var(--size-full);max-width:var(--measure-copy);margin-inline:auto;background:var(--color-bg-warm);border-radius:var(--form-shell-radius);padding:var(--space-2)}
+.form-iframe{width:var(--size-full);height:var(--form-height);border:none;display:block;border-radius:var(--radius-lg);background:var(--color-bg-white)}
+.contacts{padding:var(--space-6);background:var(--color-bg-white);border:var(--border-thin) solid var(--color-border);border-radius:var(--radius-md)}.contacts h3{font-family:var(--font-text);font-size:var(--font-h3-mobile)}
+.contact-list{list-style:none;padding:var(--space-0);margin:var(--space-5) var(--space-0)}.contact-list li+li{margin-top:var(--space-4)}
+.site-footer{border-top:var(--border-thin) solid var(--color-border-soft);padding-block:var(--space-8);text-align:center;font-size:var(--font-small);color:var(--color-text-muted)}.site-footer p+p{margin-top:var(--space-5)}
+.footer-links{display:flex;flex-wrap:wrap;justify-content:center;gap:var(--space-2) var(--space-4)}
+/* Планшет. */
+@media(min-width:768px){
+ body{font-size:var(--font-body)}.container{padding-inline:var(--container-padding)}h1{font-size:var(--font-h1-tablet)}h2{font-size:var(--font-h2)}h3{font-size:var(--font-h3)}
+ .form-container{padding:var(--space-4)}
+ .hero-actions .buttons .btn{width:auto}
+ .hero-max{text-align:left}
+ .header-contacts{gap:var(--space-5)}.phone-label{display:inline}.header-phone .icon{display:none}
+ .services-grid,.reviews-grid,.trust-list{grid-template-columns:var(--columns-two)}.cities{grid-template-columns:var(--columns-three)}
+ .hero-photo{max-width:var(--form-max);width:var(--size-full)}.buttons{flex-direction:row;flex-wrap:wrap}
+}
+/* Компьютер. */
+@media(min-width:1024px){
+ .section{padding-block:var(--section-padding)}h1{font-size:var(--font-h1)}
+ .hero-grid{grid-template-columns:var(--columns-two);column-gap:var(--space-hero);row-gap:var(--space-0);align-items:start}
+ .hero-heading{grid-column:1;grid-row:1}.hero-offer{grid-column:1;grid-row:2;margin-top:var(--space-6)}
+ .hero-photo{grid-column:2;grid-row:1 / 4;align-self:start}.hero-actions{grid-column:1;grid-row:3;margin-top:var(--space-7)}
+ .services-grid,.steps-grid,.reviews-grid{grid-template-columns:var(--columns-three)}.about-grid,.contact-grid{grid-template-columns:var(--columns-two);gap:var(--space-hero)}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}}
+</style>
+</head>
+<body>
+<!-- Шапка. -->
+<header class="site-header"><div class="container header-inner"><span class="brand">Илья Изотов, доктор стиральных машин</span><nav class="header-contacts" aria-label="Связаться с мастером"><a class="header-phone" href="tel:+71234578" aria-label="Позвонить: +7 123 45 78"><svg class="icon" viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4h5l2 6-3 3a20 20 0 0 0 8 8l3-3 6 2v5a3 3 0 0 1-3 3C13 27 5 19 4 7a3 3 0 0 1 3-3Z"/></svg><span class="phone-label">+7 123 45 78</span></a><a href="https://max.ru/u/f9LHodD0cOKfo5yVBl1axqwx5R4MkIn90iN4629Jb40UPLDIr2FwyefA69w" target="_blank" rel="noopener">MAX</a></nav></div></header>
+<main>
+<!-- Первый экран. -->
+<section id="hero" class="section" aria-labelledby="hero-title"><div class="container hero-grid"><div class="hero-heading"><p class="eyebrow">Илья Изотов — доктор стиральных машин</p><h1 id="hero-title">Заболела машина? Не переживайте, вылечим!</h1><p class="subtitle">Частный мастер, 22 года опыта. Приезжаю лично.<br>Работаю в Мытищах, Лобне и Химках.</p></div><div class="hero-offer">Приеду, разберусь, вылечу. Ремонт на месте. Гарантия на запчасти.</div><figure class="photo hero-photo"><img src="photo-ilya.jpg" alt="Илья Изотов, мастер по ремонту стиральных и посудомоечных машин"><div class="photo-fallback"><div><strong>Илья Изотов, ваш мастер</strong><span>Место для фотографии</span></div></div></figure><div class="hero-actions"><div class="buttons"><a class="btn btn-primary" href="tel:+71234578">Позвонить: +7 123 45 78</a><a class="btn btn-secondary" href="#form">Оставить заявку</a></div><p class="hero-max"><a class="hero-max-link" href="https://max.ru/u/f9LHodD0cOKfo5yVBl1axqwx5R4MkIn90iN4629Jb40UPLDIr2FwyefA69w" target="_blank" rel="noopener">Написать в MAX <span aria-hidden="true">→</span></a></p><p class="friend-note">Постоянным клиентам — скидки «по дружбе».</p></div></div></section>
+<!-- Когда поломка нарушает обычный день. -->
+<section id="broken" class="section white empathy" aria-labelledby="broken-title"><div class="container"><header class="section-heading"><h2 id="broken-title">Сломалась стиралка — и всё встало</h2></header><div class="copy"><p>Гора нестиранного белья растёт. Дети, работа, садик, школа — всё под угрозой. И чувство: «я не справляюсь».</p><p>Знакомо? Я знаю это состояние. За 22 года видел его тысячи раз.</p><div class="callout"><strong>Позвоните мне.</strong><p>Я помогу разобраться и подскажу, что делать до приезда. Часто уже по телефону понятно, что случилось.</p></div><aside class="wait-card" aria-labelledby="wait-title"><h3 id="wait-title">Пока ждёте мастера</h3><ol><li>Не запускайте машину снова — может стать хуже.</li><li>Если течёт — перекройте воду.</li><li>Если пахнет гарью — выдерните из розетки.</li><li>Запишите, что именно произошло — это поможет быстрее разобраться.</li></ol></aside><p class="aside-note">Если у вас совсем срочно, а я занят — передам вас мастеру, которому доверяю. Без наценок и комиссий.</p></div></div></section>
+<!-- Услуги. -->
+<section id="services" class="section" aria-labelledby="services-title"><div class="container"><header class="section-heading"><h2 id="services-title">Что ремонтирую</h2><p class="muted">Стиральные и посудомоечные машины всех марок.</p></header><div class="grid services-grid">
+<article class="card"><svg class="icon" viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="24" height="26" rx="3"/><circle cx="16" cy="18" r="7"/><path d="M8 7h3m12 0h1m-13 9c2-3 5-3 7 0"/></svg><h3>Не стирает или не отжимает</h3><p class="muted">Машина крутит, но бельё остаётся мокрым? Или барабан не двигается? Проверю двигатель, ремень, подшипники. Отремонтирую на месте.</p></article>
+<article class="card"><svg class="icon" viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M16 3s-9 11-9 17a9 9 0 0 0 18 0C25 14 16 3 16 3Z"/><path d="M12 21a4 4 0 0 0 4 4"/></svg><h3>Течёт или не набирает воду</h3><p class="muted">Лужа под машиной? Или вода не набирается? Проверю шланги, клапаны, уплотнители. Устраню протечку.</p></article>
+<article class="card"><svg class="icon" viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M13 10 7 14H3v8h4l6 4V10Zm5 3a8 8 0 0 1 0 10m5-15a15 15 0 0 1 0 20"/></svg><h3>Шумит, гудит, не включается</h3><p class="muted">Грохот при отжиме? Не реагирует на кнопки? Разберусь с подшипниками, электроникой, двигателем.</p></article>
+<article class="card"><svg class="icon" viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="24" height="26" rx="3"/><path d="M4 10h24M10 6h1m5 0h6M10 15v9m6-9v9m6-9v9M8 24h16"/></svg><h3>Посудомойка не моет</h3><p class="muted">Посуда выходит грязной? Остаётся вода? Ошибка на дисплее? Проверю форсунки, фильтры, насос.</p></article>
+<article class="card"><svg class="icon" viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m16 3 3 9 10 4-10 3-3 10-3-10-10-3 10-4 3-9Z"/></svg><h3>Профилактика и чистка</h3><p class="muted">Уберу налёт, запах, остатки моющих средств. Продлю жизнь машинке. Лучше профилактика, чем ремонт.</p></article>
+<article class="card"><svg class="icon" viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v7m8-7v7M8 10h16v5a8 8 0 0 1-16 0v-5Zm8 13v6"/></svg><h3>Установка</h3><p class="muted">Подключу к воде, канализации, электрике. Проверю, чтобы не было протечек. Аккуратно, без грязи.</p></article>
+</div></div></section>
+<!-- Шесть шагов ремонта. -->
+<section id="process" class="section white" aria-labelledby="process-title"><div class="container"><header class="section-heading"><h2 id="process-title">Как я работаю</h2></header><div class="grid steps-grid">
+<article class="step"><span class="step-number">01</span><h3>Вы звоните или пишете</h3><p class="muted">Расскажите, что случилось. Я задам несколько вопросов — часто уже по телефону понятно, в чём проблема.</p></article>
+<article class="step"><span class="step-number">02</span><h3>Помогу разобраться</h3><p class="muted">Подскажу, что делать до моего приезда, чтобы не стало хуже. И скажу, когда смогу приехать.</p></article>
+<article class="step"><span class="step-number">03</span><h3>Приезжаю и осматриваю</h3><p class="muted">Смотрю машину, определяю неисправность. Называю причину и что нужно сделать. Без работ без вашего согласия.</p></article>
+<article class="step"><span class="step-number">04</span><h3>Ремонтирую на месте</h3><p class="muted">В большинстве случаев — прямо у вас дома. Если нужна редкая запчасть или сложный ремонт — заберу машину в мастерскую.</p></article>
+<article class="step"><span class="step-number">05</span><h3>Объясняю и рассказываю</h3><p class="muted">Почему произошла поломка и как ухаживать, чтобы она не повторилась. Это входит в ремонт.</p></article>
+<article class="step"><span class="step-number">06</span><h3>Остаюсь на связи</h3><p class="muted">Если после ремонта что-то пойдёт не так — звоните, разберёмся. Если ремонтировал стиралку, а у вас есть посудомойка — посмотрю и её, чтобы знать на будущее. Постоянным клиентам — скидки при следующих обращениях.</p></article>
+</div></div></section>
+<!-- Знакомство с мастером. -->
+<section id="about" class="section warm" aria-labelledby="about-title"><div class="container about-grid"><figure class="photo work-photo"><img src="photo-work.jpg" alt="Илья Изотов за работой" loading="lazy"><div class="photo-fallback"><div><strong>За работой</strong><span>Место для фотографии</span></div></div></figure><div class="about-copy"><h2 id="about-title">Обо мне</h2><p>Меня зовут Илья Изотов. В отличие от сервисного центра, я частный мастер и работаю сам на себя 22 года. Приезжаю лично, ремонтирую лично, отвечаю за результат лично.</p><p>За 22 года я отремонтировал сотни машин. Знаю их вдоль и поперёк. И знаю главное: когда стиралка ломается — это не просто поломка. Это стресс. Дети, бельё, работа — всё встаёт.</p><p>Поэтому я не просто ремонтирую. Я помогаю разобраться. Объясняю. Рассказываю, как ухаживать, чтобы больше не ломалось. И если сам не могу приехать — передам вас мастеру, которому доверяю. Без комиссий.</p><p>У меня профильное инженерное образование и доступ к оригинальным запчастям с хорошим дисконтом. Поэтому ремонт у меня часто выходит дешевле, чем в сервисных центрах, а качество — не хуже.</p><p>В каждый ремонт входит диагностика и консультация: объясню, почему случилась поломка и как ухаживать, чтобы это не повторилось.</p><p>Если я к вам хоть раз приехал — я помню вашу технику и её проблемы. Если ремонтировал стиралку, а у вас есть посудомойка — посмотрю и её, чтобы знать на будущее.</p><p>Постоянным клиентам — скидки «по дружбе». Многодетным и пожилым — скидки всегда.</p></div></div></section>
+<!-- Причины доверия. -->
+<section id="why" class="section white" aria-labelledby="why-title"><div class="container"><header class="section-heading"><h2 id="why-title">Почему мне доверяют</h2></header><ul class="grid trust-list">
+<li><svg class="check" viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m5 16 7 7L27 8"/></svg><p>22 года опыта. Ремонтирую стиральные и посудомоечные машины с 2003 года.</p></li>
+<li><svg class="check" viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m5 16 7 7L27 8"/></svg><p>Приезжаю лично. Вы всегда знаете, кто к вам едет. Не безликий сервис.</p></li>
+<li><svg class="check" viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m5 16 7 7L27 8"/></svg><p>Помогу разобраться и объясню. По-человечески, без технического жаргона.</p></li>
+<li><svg class="check" viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m5 16 7 7L27 8"/></svg><p>Помню вашу технику. Если я к вам уже приезжал — знаю, что у вас за машины и что с ними было.</p></li>
+<li><svg class="check" viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m5 16 7 7L27 8"/></svg><p>Если ремонт не нужен — не возьму за ремонт. Только выезд. И консультацию по профилактике — в подарок.</p></li>
+<li><svg class="check" viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m5 16 7 7L27 8"/></svg><p>Если сам не успеваю — передам коллегам, которым доверяю. Не брошу вас в беде. Без комиссий и наценок.</p></li>
+<li><svg class="check" viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m5 16 7 7L27 8"/></svg><p>Гарантия на запчасти. Если что-то пойдёт не так — звоните, разберёмся.</p></li>
+<li><svg class="check" viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m5 16 7 7L27 8"/></svg><p>Ремонтирую все марки. От старой советской до новой Bosch. Всё, что продавалось в России за 20 лет.</p></li>
+<li><svg class="check" viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m5 16 7 7L27 8"/></svg><p>Скидки многодетным, пожилым и постоянным клиентам.</p></li>
+</ul></div></section>
+<!-- География выездов. -->
+<section id="geo" class="section" aria-labelledby="geo-title"><div class="container"><header class="section-heading"><h2 id="geo-title">Куда я выезжаю</h2></header><div class="grid cities"><div class="card city">Мытищи</div><div class="card city">Лобня</div><div class="card city">Химки</div></div><p class="footnote">Если вы рядом с этими городами — уточните, возможно, приеду.</p></div></section>
+<!-- Режим работы. -->
+<section id="schedule" class="section white" aria-labelledby="schedule-title"><div class="container"><header class="section-heading"><h2 id="schedule-title">Когда я работаю</h2></header><div class="schedule-card"><ul><li>6 дней в неделю — выезды по согласованию</li><li>Понедельник — выходной по выездам, но принимаю звонки и заявки</li><li>Выезды — в зависимости от загруженности, обычно 2–3 в день</li></ul></div><p class="footnote">Лучше звонить заранее — так я подберу удобное для вас время.</p></div></section>
+<!-- Отзывы из предоставленного текста. -->
+<section id="reviews" class="section warm" aria-labelledby="reviews-title"><div class="container"><header class="section-heading"><h2 id="reviews-title">Что говорят клиенты</h2></header><div class="grid reviews-grid">
+<figure class="card review"><blockquote><p>«Илья у нас уже третий раз. Первый раз чинил стиралку после потопа, второй — посудомойку, третий — просто чистил. Всегда говорит, что можно не менять, а что нужно. Уважаю.»</p></blockquote><figcaption>— Анна, Мытищи</figcaption></figure>
+<figure class="card review"><blockquote><p>«Стиральная машина перестала отжимать. Позвонила утром — Илья приехал в тот же день. Разобрался за полчаса, заменил ремень. Цена — как сказал по телефону, без сюрпризов.»</p></blockquote><figcaption>— Марина, Химки</figcaption></figure>
+<figure class="card review"><blockquote><p>«Больше всего понравилось, что Илья не просто починил, а объяснил, почему это случилось и как не допустить повторения. Показал, как чистить фильтр. Раньше я этого не делала.»</p></blockquote><figcaption>— Сергей, Лобня</figcaption></figure>
+<figure class="card review"><blockquote><p>«Я многодетная мама, техника у нас работает на износ. Илья сделал скидку, хотя я не просила. Мелочь, а приятно. Теперь только к нему.»</p></blockquote><figcaption>— Екатерина, Мытищи</figcaption></figure>
+<figure class="card review"><blockquote><p>«Посудомоечная машина выдавала ошибку. Два сервиса сказали — менять. Илья приехал, разобрался, починил за копейки. Работает уже год.»</p></blockquote><figcaption>— Дмитрий, Химки</figcaption></figure>
+</div></div></section>
+<!-- Частые вопросы. -->
+<section id="faq" class="section white" aria-labelledby="faq-title"><div class="container"><header class="section-heading"><h2 id="faq-title">Частые вопросы</h2></header><div class="faq-list">
+<article class="faq-item"><h3><button class="faq-button" type="button" id="question-1" aria-expanded="true" aria-controls="answer-1"><span>Сколько стоит выезд?</span><svg class="faq-sign" viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><path d="M4 16h24"/><path class="faq-vertical" d="M16 4v24"/></svg></button></h3><div class="faq-panel" id="answer-1" role="region" aria-labelledby="question-1"><p>2000 ₽, независимо от результата. Я приеду, обследую машину, назову причину. Если ремонт не нужен — всё равно проведу профилактику и дам рекомендации. За ремонт в этом случае не беру.</p></div></article>
+<article class="faq-item"><h3><button class="faq-button" type="button" id="question-2" aria-expanded="true" aria-controls="answer-2"><span>Что если ремонт не нужен?</span><svg class="faq-sign" viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><path d="M4 16h24"/><path class="faq-vertical" d="M16 4v24"/></svg></button></h3><div class="faq-panel" id="answer-2" role="region" aria-labelledby="question-2"><p>Такое бывает. Приезжаю, смотрю — а проблема не внутри машины. Например, розетка барахлит, или вода не поступает из-за засора в шланге, или что-то ещё.</p><p>В этом случае я беру 2000 ₽ за выезд. Но всё равно провожу обследование, делаю профилактику и даю рекомендации — чтобы вы понимали, что с техникой и что делать дальше.</p><p>За ремонт в этом случае не беру.</p></div></article>
+<article class="faq-item"><h3><button class="faq-button" type="button" id="question-3" aria-expanded="true" aria-controls="answer-3"><span>Какие марки вы ремонтируете?</span><svg class="faq-sign" viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><path d="M4 16h24"/><path class="faq-vertical" d="M16 4v24"/></svg></button></h3><div class="faq-panel" id="answer-3" role="region" aria-labelledby="question-3"><p>Все, которые продавались в России за последние 20 лет. Indesit, Bosch, LG, Samsung, Electrolux, Whirlpool, Miele, Candy, Beko, Siemens, Hansa, Vestel и другие.</p></div></article>
+<article class="faq-item"><h3><button class="faq-button" type="button" id="question-4" aria-expanded="true" aria-controls="answer-4"><span>Даёте ли гарантию?</span><svg class="faq-sign" viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><path d="M4 16h24"/><path class="faq-vertical" d="M16 4v24"/></svg></button></h3><div class="faq-panel" id="answer-4" role="region" aria-labelledby="question-4"><p>Да. Гарантия действует весь срок службы запчасти. Если что-то пойдёт не так — звоните, разберёмся.</p></div></article>
+<article class="faq-item"><h3><button class="faq-button" type="button" id="question-5" aria-expanded="true" aria-controls="answer-5"><span>Можно ли отремонтировать в день обращения?</span><svg class="faq-sign" viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><path d="M4 16h24"/><path class="faq-vertical" d="M16 4v24"/></svg></button></h3><div class="faq-panel" id="answer-5" role="region" aria-labelledby="question-5"><p>Часто — да. Зависит от загруженности и наличия запчасти. Если деталь редкая, могу забрать машину в мастерскую.</p></div></article>
+<article class="faq-item"><h3><button class="faq-button" type="button" id="question-6" aria-expanded="true" aria-controls="answer-6"><span>А если я обращусь повторно?</span><svg class="faq-sign" viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><path d="M4 16h24"/><path class="faq-vertical" d="M16 4v24"/></svg></button></h3><div class="faq-panel" id="answer-6" role="region" aria-labelledby="question-6"><p>Постоянным клиентам — скидка. Просто напомните, что я уже у вас был.</p></div></article>
+<article class="faq-item"><h3><button class="faq-button" type="button" id="question-7" aria-expanded="true" aria-controls="answer-7"><span>Есть ли скидки?</span><svg class="faq-sign" viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><path d="M4 16h24"/><path class="faq-vertical" d="M16 4v24"/></svg></button></h3><div class="faq-panel" id="answer-7" role="region" aria-labelledby="question-7"><p>Да. Многодетным и пожилым — всегда. Постоянным клиентам — «по дружбе».</p></div></article>
+<article class="faq-item"><h3><button class="faq-button" type="button" id="question-8" aria-expanded="true" aria-controls="answer-8"><span>А если вы не сможете приехать?</span><svg class="faq-sign" viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><path d="M4 16h24"/><path class="faq-vertical" d="M16 4v24"/></svg></button></h3><div class="faq-panel" id="answer-8" role="region" aria-labelledby="question-8"><p>Если у меня всё занято, а у вас срочно — передам вас мастеру, которому доверяю. Без комиссий. Я не бросаю клиентов.</p></div></article>
+</div></div></section>
+<!-- Заявка и прямые контакты. -->
+<section id="form" class="section" aria-labelledby="form-title"><div class="container"><header class="section-heading"><h2 id="form-title">Оставьте заявку</h2><p class="muted">Перезвоню в течение дня, помогу разобраться и согласуем время выезда.</p></header><div class="contact-grid"><div class="form-container">
+<iframe
+  src="https://forms.yandex.ru/u/6ac3dc6890fa7b94fcad5566?iframe=1"
+  frameborder="0"
+  name="ya-form-6ac3dc6890fa7b94fcad5566"
+  title="Форма заявки"
+  loading="lazy"
+  class="form-iframe"
+  style="width:100%; max-width:650px; height:750px; border:none; display:block;">
+</iframe>
+</div><aside class="contacts"><h3>Или свяжитесь напрямую:</h3><ul class="contact-list"><li>Телефон: <a href="tel:+71234578">+7 123 45 78</a></li><li>MAX: <a href="https://max.ru/u/f9LHodD0cOKfo5yVBl1axqwx5R4MkIn90iN4629Jb40UPLDIr2FwyefA69w" target="_blank" rel="noopener">https://max.ru/u/f9LHodD0cOKfo5yVBl1axqwx5R4MkIn90iN4629Jb40UPLDIr2FwyefA69w</a></li><li>Email: <a href="mailto:wm-master@mail.ru">wm-master@mail.ru</a></li></ul><p class="muted">Работаю 6 дней в неделю. Понедельник — приём заявок без выездов.</p></aside></div></div></section>
+</main>
+<!-- Подвал. -->
+<footer class="site-footer"><div class="container"><p>Илья Изотов — частный мастер по ремонту стиральных и посудомоечных машин. Самозанятый.<br>Работаю в Мытищах, Лобне, Химках.</p><p class="footer-links"><a href="tel:+71234578">Телефон: +7 123 45 78</a><span aria-hidden="true">·</span><a href="https://max.ru/u/f9LHodD0cOKfo5yVBl1axqwx5R4MkIn90iN4629Jb40UPLDIr2FwyefA69w" target="_blank" rel="noopener">MAX: https://max.ru/u/f9LHodD0cOKfo5yVBl1axqwx5R4MkIn90iN4629Jb40UPLDIr2FwyefA69w</a><span aria-hidden="true">·</span><a href="mailto:wm-master@mail.ru">Email: wm-master@mail.ru</a></p><p>© 2026 Илья Изотов. Все права защищены.</p></div></footer>
+<script>
+/* Аккордеон: управление с клавиатуры, один открытый ответ. */
+const faqButtons = [...document.querySelectorAll('.faq-button')];
+function setFaq(button, open) {
+ button.setAttribute('aria-expanded', String(open));
+ document.getElementById(button.getAttribute('aria-controls')).hidden = !open;
+}
+faqButtons.forEach(button => {
+ setFaq(button, false);
+ button.addEventListener('click', () => {
+  const shouldOpen = button.getAttribute('aria-expanded') !== 'true';
+  faqButtons.forEach(item => setFaq(item, false));
+  setFaq(button, shouldOpen);
+ });
+});
+/* Пока фотографии не добавлены, показываем светлые плейсхолдеры. */
+document.querySelectorAll('.photo img').forEach(img => {
+ const showFallback = () => img.closest('.photo').classList.add('is-missing');
+ img.addEventListener('error', showFallback);
+ if (img.complete && img.naturalWidth === 0) showFallback();
+});
+</script>
+<script src="https://forms.yandex.ru/_static/embed.js"></script>
+</body>
+</html>
