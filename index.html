@@ -128,14 +128,28 @@ main{padding-top:var(--header-height)}.section{padding-block:var(--section-paddi
  .services-grid,.steps-grid,.reviews-grid{grid-template-columns:var(--columns-three)}.about-grid,.contact-grid{grid-template-columns:var(--columns-two);gap:var(--space-hero)}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}}
+
+/* Локальная демоформа не передаёт данные внешним сервисам. */
+.demo-form{padding:1rem;background:var(--color-bg-white);border-radius:var(--radius-lg)}
+.demo-form>label:not(.demo-consent){display:block;font-size:1rem;margin-bottom:.4rem;font-weight:500}
+.demo-form>input,.demo-form>textarea{display:block;width:100%;box-sizing:border-box;padding:.65rem .8rem;margin-bottom:1.1rem;border:1px solid var(--color-border);border-radius:.5rem;background:#fff;color:var(--color-text);font:inherit}
+.demo-form>textarea{resize:vertical;min-height:8rem}
+.demo-consent{display:flex;align-items:flex-start;gap:.6rem;font-size:.9rem;margin:1rem 0}
+.demo-consent input{margin-top:.25rem;flex-shrink:0}
+.demo-caption{font-size:.875rem;margin-bottom:1rem}
+.demo-notice{display:none;position:fixed;inset:0;z-index:1000;align-items:center;justify-content:center;padding:1.25rem;background:rgba(0,0,0,.45)}
+.demo-notice:target{display:flex}
+.demo-notice-card{width:100%;max-width:28rem;padding:2rem;border-radius:var(--radius-lg);background:var(--color-bg-white);box-shadow:0 1rem 3rem rgba(0,0,0,.2)}
+.demo-notice-card p{margin:0 0 1.5rem;font-size:1.1rem}
+.demo-notice-card .btn{width:auto}
 </style>
 </head>
 <body>
 <!-- Шапка. -->
-<header class="site-header"><div class="container header-inner"><span class="brand">Илья Изотов, доктор стиральных машин</span><nav class="header-contacts" aria-label="Связаться с мастером"><a class="header-phone" href="tel:+71234578" aria-label="Позвонить: +7 123 45 78"><svg class="icon" viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4h5l2 6-3 3a20 20 0 0 0 8 8l3-3 6 2v5a3 3 0 0 1-3 3C13 27 5 19 4 7a3 3 0 0 1 3-3Z"/></svg><span class="phone-label">+7 123 45 78</span></a><a href="https://max.ru/u/f9LHodD0cOKfo5yVBl1axqwx5R4MkIn90iN4629Jb40UPLDIr2FwyefA69w" target="_blank" rel="noopener">MAX</a></nav></div></header>
+<header class="site-header"><div class="container header-inner"><span class="brand">Илья Изотов, доктор стиральных машин</span><nav class="header-contacts" aria-label="Связаться с мастером"><a class="header-phone" href="#demo-notice" data-demo-link aria-label="Позвонить: +7 123 45 78"><svg class="icon" viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4h5l2 6-3 3a20 20 0 0 0 8 8l3-3 6 2v5a3 3 0 0 1-3 3C13 27 5 19 4 7a3 3 0 0 1 3-3Z"/></svg><span class="phone-label">+7 123 45 78</span></a><a href="#demo-notice" data-demo-link rel="noopener">MAX</a></nav></div></header>
 <main>
 <!-- Первый экран. -->
-<section id="hero" class="section" aria-labelledby="hero-title"><div class="container hero-grid"><div class="hero-heading"><p class="eyebrow">Илья Изотов — доктор стиральных машин</p><h1 id="hero-title">Заболела машина? Не переживайте, вылечим!</h1><p class="subtitle">Частный мастер, 22 года опыта. Приезжаю лично.<br>Работаю в Мытищах, Лобне и Химках.</p></div><div class="hero-offer">Приеду, разберусь, вылечу. Ремонт на месте. Гарантия на запчасти.</div><figure class="photo hero-photo"><img src="photo-ilya.jpg" alt="Илья Изотов, мастер по ремонту стиральных и посудомоечных машин"><div class="photo-fallback"><div><strong>Илья Изотов, ваш мастер</strong><span>Место для фотографии</span></div></div></figure><div class="hero-actions"><div class="buttons"><a class="btn btn-primary" href="tel:+71234578">Позвонить: +7 123 45 78</a><a class="btn btn-secondary" href="#form">Оставить заявку</a></div><p class="hero-max"><a class="hero-max-link" href="https://max.ru/u/f9LHodD0cOKfo5yVBl1axqwx5R4MkIn90iN4629Jb40UPLDIr2FwyefA69w" target="_blank" rel="noopener">Написать в MAX <span aria-hidden="true">→</span></a></p><p class="friend-note">Постоянным клиентам — скидки «по дружбе».</p></div></div></section>
+<section id="hero" class="section" aria-labelledby="hero-title"><div class="container hero-grid"><div class="hero-heading"><p class="eyebrow">Илья Изотов — доктор стиральных машин</p><h1 id="hero-title">Заболела машина? Не переживайте, вылечим!</h1><p class="subtitle">Частный мастер, 22 года опыта. Приезжаю лично.<br>Работаю в Мытищах, Лобне и Химках.</p></div><div class="hero-offer">Приеду, разберусь, вылечу. Ремонт на месте. Гарантия на запчасти.</div><figure class="photo hero-photo"><img src="photo-ilya.jpg" alt="Илья Изотов, мастер по ремонту стиральных и посудомоечных машин"><div class="photo-fallback"><div><strong>Илья Изотов, ваш мастер</strong><span>Место для фотографии</span></div></div></figure><div class="hero-actions"><div class="buttons"><a class="btn btn-primary" href="#demo-notice" data-demo-link>Позвонить: +7 123 45 78</a><a class="btn btn-secondary" href="#demo-notice" data-demo-link>Оставить заявку</a></div><p class="hero-max"><a class="hero-max-link" href="#demo-notice" data-demo-link rel="noopener">Написать в MAX <span aria-hidden="true">→</span></a></p><p class="friend-note">Постоянным клиентам — скидки «по дружбе».</p></div></div></section>
 <!-- Когда поломка нарушает обычный день. -->
 <section id="broken" class="section white empathy" aria-labelledby="broken-title"><div class="container"><header class="section-heading"><h2 id="broken-title">Сломалась стиралка — и всё встало</h2></header><div class="copy"><p>Гора нестиранного белья растёт. Дети, работа, садик, школа — всё под угрозой. И чувство: «я не справляюсь».</p><p>Знакомо? Я знаю это состояние. За 22 года видел его тысячи раз.</p><div class="callout"><strong>Позвоните мне.</strong><p>Я помогу разобраться и подскажу, что делать до приезда. Часто уже по телефону понятно, что случилось.</p></div><aside class="wait-card" aria-labelledby="wait-title"><h3 id="wait-title">Пока ждёте мастера</h3><ol><li>Не запускайте машину снова — может стать хуже.</li><li>Если течёт — перекройте воду.</li><li>Если пахнет гарью — выдерните из розетки.</li><li>Запишите, что именно произошло — это поможет быстрее разобраться.</li></ol></aside><p class="aside-note">Если у вас совсем срочно, а я занят — передам вас мастеру, которому доверяю. Без наценок и комиссий.</p></div></div></section>
 <!-- Услуги. -->
@@ -195,20 +209,59 @@ main{padding-top:var(--header-height)}.section{padding-block:var(--section-paddi
 </div></div></section>
 <!-- Заявка и прямые контакты. -->
 <section id="form" class="section" aria-labelledby="form-title"><div class="container"><header class="section-heading"><h2 id="form-title">Оставьте заявку</h2><p class="muted">Перезвоню в течение дня, помогу разобраться и согласуем время выезда.</p></header><div class="contact-grid"><div class="form-container">
-<iframe
-  src="https://forms.yandex.ru/u/6ac3dc6890fa7b94fcad5566?iframe=1"
-  frameborder="0"
-  name="ya-form-6ac3dc6890fa7b94fcad5566"
-  title="Форма заявки"
-  loading="lazy"
-  class="form-iframe"
-  style="width:100%; max-width:650px; height:750px; border:none; display:block;">
-</iframe>
-</div><aside class="contacts"><h3>Или свяжитесь напрямую:</h3><ul class="contact-list"><li>Телефон: <a href="tel:+71234578">+7 123 45 78</a></li><li>MAX: <a href="https://max.ru/u/f9LHodD0cOKfo5yVBl1axqwx5R4MkIn90iN4629Jb40UPLDIr2FwyefA69w" target="_blank" rel="noopener">https://max.ru/u/f9LHodD0cOKfo5yVBl1axqwx5R4MkIn90iN4629Jb40UPLDIr2FwyefA69w</a></li><li>Email: <a href="mailto:wm-master@mail.ru">wm-master@mail.ru</a></li></ul><p class="muted">Работаю 6 дней в неделю. Понедельник — приём заявок без выездов.</p></aside></div></div></section>
+<form class="demo-form" novalidate autocomplete="off" aria-label="Демонстрационная форма заявки">
+<label for="demo-name">Имя <span aria-hidden="true">*</span></label>
+<input id="demo-name" type="text" autocomplete="off">
+<label for="demo-phone">Телефон <span aria-hidden="true">*</span></label>
+<input id="demo-phone" type="tel" autocomplete="off">
+<label for="demo-address">Адрес</label>
+<input id="demo-address" type="text" autocomplete="off">
+<label for="demo-brand">Марка техники</label>
+<input id="demo-brand" type="text" autocomplete="off">
+<label for="demo-problem">Вкратце опишите проблему</label>
+<textarea id="demo-problem" rows="5"></textarea>
+<label class="demo-consent"><input type="checkbox"> Даю согласие на обработку персональных данных</label>
+<p class="muted demo-caption">Демонстрационная форма. Данные не отправляются.</p>
+<button class="btn btn-primary" type="submit" data-demo-submit>Отправить</button>
+</form>
+</div><aside class="contacts"><h3>Или свяжитесь напрямую:</h3><ul class="contact-list"><li>Телефон: <a href="#demo-notice" data-demo-link>+7 123 45 78</a></li><li>MAX: <a href="#demo-notice" data-demo-link rel="noopener">https://max.ru/u/f9LHodD0cOKfo5yVBl1axqwx5R4MkIn90iN4629Jb40UPLDIr2FwyefA69w</a></li><li>Email: <a href="#demo-notice" data-demo-link>wm-master@mail.ru</a></li></ul><p class="muted">Работаю 6 дней в неделю. Понедельник — приём заявок без выездов.</p></aside></div></div></section>
 </main>
 <!-- Подвал. -->
-<footer class="site-footer"><div class="container"><p>Илья Изотов — частный мастер по ремонту стиральных и посудомоечных машин. Самозанятый.<br>Работаю в Мытищах, Лобне, Химках.</p><p class="footer-links"><a href="tel:+71234578">Телефон: +7 123 45 78</a><span aria-hidden="true">·</span><a href="https://max.ru/u/f9LHodD0cOKfo5yVBl1axqwx5R4MkIn90iN4629Jb40UPLDIr2FwyefA69w" target="_blank" rel="noopener">MAX: https://max.ru/u/f9LHodD0cOKfo5yVBl1axqwx5R4MkIn90iN4629Jb40UPLDIr2FwyefA69w</a><span aria-hidden="true">·</span><a href="mailto:wm-master@mail.ru">Email: wm-master@mail.ru</a></p><p>© 2026 Илья Изотов. Все права защищены.</p></div></footer>
+<footer class="site-footer"><div class="container"><p>Илья Изотов — частный мастер по ремонту стиральных и посудомоечных машин. Самозанятый.<br>Работаю в Мытищах, Лобне, Химках.</p><p class="footer-links"><a href="#demo-notice" data-demo-link>Телефон: +7 123 45 78</a><span aria-hidden="true">·</span><a href="#demo-notice" data-demo-link rel="noopener">MAX: https://max.ru/u/f9LHodD0cOKfo5yVBl1axqwx5R4MkIn90iN4629Jb40UPLDIr2FwyefA69w</a><span aria-hidden="true">·</span><a href="#demo-notice" data-demo-link>Email: wm-master@mail.ru</a></p><p>© 2026 Илья Изотов. Все права защищены.</p></div></footer>
+<div id="demo-notice" class="demo-notice" role="dialog" aria-modal="true" aria-labelledby="demo-notice-text" tabindex="-1">
+<div class="demo-notice-card"><p id="demo-notice-text">В демо версии переход по ссылке отключен</p><a class="btn btn-primary" href="#" id="demo-close">Понятно</a></div>
+</div>
 <script>
+/* Единая заглушка для контактов и отправки заявки. */
+const demoNotice = document.getElementById('demo-notice');
+const demoClose = document.getElementById('demo-close');
+let demoTrigger = null;
+let demoPreviousHash = '';
+function showDemoNotice(trigger) {
+ demoTrigger = trigger;
+ demoPreviousHash = location.hash === '#demo-notice' ? '' : location.hash;
+ history.replaceState(null, '', '#demo-notice');
+ demoClose.focus({preventScroll: true});
+}
+function closeDemoNotice() {
+ history.replaceState(null, '', location.pathname + location.search + demoPreviousHash);
+ if (demoTrigger) demoTrigger.focus({preventScroll: true});
+}
+document.querySelectorAll('[data-demo-link]').forEach(link => {
+ link.addEventListener('click', event => {event.preventDefault(); showDemoNotice(link);});
+});
+const demoForm = document.querySelector('.demo-form');
+demoForm.addEventListener('submit', event => {
+ event.preventDefault();
+ showDemoNotice(demoForm.querySelector('[data-demo-submit]'));
+});
+demoClose.addEventListener('click', event => {event.preventDefault(); closeDemoNotice();});
+demoNotice.addEventListener('click', event => {if (event.target === demoNotice) closeDemoNotice();});
+document.addEventListener('keydown', event => {
+ if (location.hash !== '#demo-notice') return;
+ if (event.key === 'Escape') {event.preventDefault(); closeDemoNotice();}
+ if (event.key === 'Tab') {event.preventDefault(); demoClose.focus();}
+});
 /* Аккордеон: управление с клавиатуры, один открытый ответ. */
 const faqButtons = [...document.querySelectorAll('.faq-button')];
 function setFaq(button, open) {
@@ -230,6 +283,6 @@ document.querySelectorAll('.photo img').forEach(img => {
  if (img.complete && img.naturalWidth === 0) showFallback();
 });
 </script>
-<script src="https://forms.yandex.ru/_static/embed.js"></script>
+
 </body>
 </html>
