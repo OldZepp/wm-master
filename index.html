@@ -138,7 +138,7 @@ main{padding-top:var(--header-height)}.section{padding-block:var(--section-paddi
 .demo-consent input{margin-top:.25rem;flex-shrink:0}
 .demo-caption{font-size:.875rem;margin-bottom:1rem}
 .demo-notice{display:none;position:fixed;inset:0;z-index:1000;align-items:center;justify-content:center;padding:1.25rem;background:rgba(0,0,0,.45)}
-.demo-notice:target{display:flex}
+.demo-notice:target,.demo-notice.is-open{display:flex}
 .demo-notice-card{width:100%;max-width:28rem;padding:2rem;border-radius:var(--radius-lg);background:var(--color-bg-white);box-shadow:0 1rem 3rem rgba(0,0,0,.2)}
 .demo-notice-card p{margin:0 0 1.5rem;font-size:1.1rem}
 .demo-notice-card .btn{width:auto}
@@ -241,9 +241,11 @@ function showDemoNotice(trigger) {
  demoTrigger = trigger;
  demoPreviousHash = location.hash === '#demo-notice' ? '' : location.hash;
  history.replaceState(null, '', '#demo-notice');
+ demoNotice.classList.add('is-open');
  demoClose.focus({preventScroll: true});
 }
 function closeDemoNotice() {
+ demoNotice.classList.remove('is-open');
  history.replaceState(null, '', location.pathname + location.search + demoPreviousHash);
  if (demoTrigger) demoTrigger.focus({preventScroll: true});
 }
@@ -258,7 +260,7 @@ demoForm.addEventListener('submit', event => {
 demoClose.addEventListener('click', event => {event.preventDefault(); closeDemoNotice();});
 demoNotice.addEventListener('click', event => {if (event.target === demoNotice) closeDemoNotice();});
 document.addEventListener('keydown', event => {
- if (location.hash !== '#demo-notice') return;
+ if (!demoNotice.classList.contains('is-open') && location.hash !== '#demo-notice') return;
  if (event.key === 'Escape') {event.preventDefault(); closeDemoNotice();}
  if (event.key === 'Tab') {event.preventDefault(); demoClose.focus();}
 });
